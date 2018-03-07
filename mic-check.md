@@ -7,9 +7,9 @@ Daily release process
 * [When release candidate has bugs](#when-release-candidate-has-bugs)
 
 ### Assumptions
-* You're using mac
+* You're using a Mac
 * Your remote origin is the canonical repo
-* master includes code that has been reviewed and tested by product team
+* `origin/master` includes code that has been reviewed and tested by product team
 
 ### Process
 1. Cut release candidate at **2PM (EST)**:
@@ -62,24 +62,32 @@ $ git push origin --tags
 10. On sign off from every commit (could be only yourself if we’re releasing frequently), notify OPS that the release has been tested and is ready for deploy.
 
 11. Once the tagged release is deployed,
-- move all respective tickets to done (if change is missing ticket, ask the developer to create it)
-- add the fixVersion
-- go to https://github.com/nbcnews/ramen/releases/new to create a new release:
+    - move all respective tickets to done (if change is missing ticket, ask the developer to create it)
+    - add the fixVersion
+    - go to https://github.com/nbcnews/ramen/releases/new to create a new release:
 
-    - Change "Target" to releases
-    - "Tag version" is release_yyyy-mm-dd_1
-    - Paste the link https://github.com/nbcnews/ramen/compare/release_2018-03-06_1...release_yyyy-mm-dd_1 (where instead of `release_2018-03-06_1` you put the last deployed version tag) into the textarea "Describe this release"
-    - Then paste the changelog from step 2 into the textarea "Describe this release"
-    - Publish release
+        - Change "Target" to releases
+        - "Tag version" is release_yyyy-mm-dd_1
+        - Paste the link https://github.com/nbcnews/ramen/compare/release_2018-03-06_1...release_yyyy-mm-dd_1 (where instead of `release_2018-03-06_1` you put the last deployed version tag) into the textarea "Describe this release"
+        - Then paste the changelog from step 2 into the textarea "Describe this release"
+        - Publish release
 
 ### When release candidate has bugs
 1. Understand the severity of the bugs. Work with QA, dev, product to answer:
 
     - Will this bug affect a key group of users?
     - Will this bug break critical functionality?
-    - 
 
-2. If the bug is too severe to release, and it is **not critical** to deploy today's release, cancel today's release. Let dev, QA, stakeholders, and OPS know. Work with the dev team to get the bug fixed and merged to master before the next release window starts. This case is the default.
+2. If the bug is too severe to release, and it is **not critical** (e.g. other changes in release candidate are tied to a deadline) to deploy today's release, cancel today's release. Let dev, QA, stakeholders, and OPS know that we have cancelled. Reset the releases branch to the release tag in production:
+
+```
+$ git fetch origin
+$ git checkout releases
+$ git reset --hard release_2018-03-06_1
+$ git push -f origin releases
+```
+
+Work with the dev team to get the bug fixed and merged to master before the next release window starts. This case is the default.
 
 3. If the bug is too severe to release, and it **is critical** to deploy today's release, hotfix today's release candidate. Work with the dev team to get the bug fixed and merged to master. Then [cherry-pick](https://git-scm.com/docs/git-cherry-pick) the new change from master onto the releases branch:
 
