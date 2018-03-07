@@ -98,4 +98,4 @@ $ git cherry-pick <sha>
 $ git push origin
 ```
 
-Once the releases branch is updated, the new change will automatically deploy staging and UAT. **It is critical** that you let dev, QA, and stakeholders know that the release candidate has changed. They need to retest today's release candidate. We should avoid using this workflow because it is complex and time consuming. 
+Once the releases branch is updated, the new change will automatically deploy staging and UAT. **It is critical** that you let dev, QA, and stakeholders know that the release candidate has changed. They need to retest today's release candidate. We should avoid using this workflow because it requires QA to perform regression checks again. 
