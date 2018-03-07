@@ -1,9 +1,12 @@
-Assumptions
+Daily release process
+======================
 
-You're using mac
-Your remote origin is the canonical repo
-master includes code that has been reviewed and tested by product team
+### Assumptions
+* You're using mac
+* Your remote origin is the canonical repo
+* master includes code that has been reviewed and tested by product team
 
+### Process
 1. Cut release candidate at **2PM (EST)**:
 
 ```bash
