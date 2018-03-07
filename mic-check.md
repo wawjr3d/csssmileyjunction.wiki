@@ -1,6 +1,11 @@
 Daily release process
 ======================
 
+## Documentation Index
+* [Assumptions](#assumptions)
+* [Process](#process)
+* [When release candidate has bugs](#when-release-candidate-has-bugs)
+
 ### Assumptions
 * You're using mac
 * Your remote origin is the canonical repo
